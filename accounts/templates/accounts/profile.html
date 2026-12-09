@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}{{ member.username }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card vch-card">
+            <div class="vch-profile-banner"></div>
+            <div class="card-body text-center pt-0">
+                <div class="vch-profile-avatar">
+                    {% include "forum/_avatar.html" with profile=member.profile size="lg" %}
+                </div>
+                <h1 class="h3 mt-2 mb-0">{{ member.username }}</h1>
+                <p class="mb-2">
+                    <span class="badge vch-badge-mod">{{ member.profile.role }}</span>
+                    {% if not member.is_active %}<span class="badge text-bg-danger">Banni</span>{% endif %}
+                </p>
+                <p class="lead">{{ member.profile.bio }}</p>
+
+                <ul class="list-unstyled">
+                    <li>🎭 Personnage préféré : {{ member.profile.get_favorite_character_display|default:"—" }}</li>
+                    <li>🎮 Plateforme : {{ member.profile.get_platform_display|default:"—" }}</li>
+                    <li>💬 Messages : {{ member.messages.count }}</li>
+                    <li>📅 Membre depuis le {{ member.date_joined|date:"d/m/Y" }}</li>
+                </ul>
+
+                {% if member == user %}
+                <a class="btn btn-vch" href="{% url 'accounts:edit_profile' %}">✏️ Modifier mon profil</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
