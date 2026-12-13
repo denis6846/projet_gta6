@@ -38,11 +38,13 @@
             <li>Chargement...</li>
         </ul>
 
-        <p id="statut"></p>
+        {% if error_message %}<p id="statut" class="erreur">{{ error_message }}</p>{% endif %}
+        {% if info_message %}<p id="statut">{{ info_message }}</p>{% endif %}
 
         {% if can_post %}
-        <form id="chat-form">
-            <textarea id="texte" rows="2" maxlength="1000" placeholder="Écris un message..."></textarea>
+        <form id="chat-form" method="post" action="{% url 'forum:send_message' room.id %}">
+            {% csrf_token %}
+            <textarea id="texte" name="content" rows="2" maxlength="1000" placeholder="Écris un message..." required></textarea>
             <button type="submit">Envoyer</button>
             <p id="compteur">0 / 1000</p>
         </form>
@@ -60,10 +62,6 @@
 {% block js %}
 <script>
     var messages_url = "{% url 'forum:room_messages' room.id %}";
-    var send_url = "{% url 'forum:send_message' room.id %}";
-    var delete_url = "{% url 'forum:delete_message' 0 %}";
-    var report_url = "{% url 'forum:report_message' 0 %}";
-    var csrf = "{{ csrf_token }}";
 </script>
 <script src="{% static 'forum/js/chat.js' %}"></script>
 {% endblock %}

@@ -1,0 +1,19 @@
+{% extends "baseLayout.html" %}
+
+{% block title %}Signaler un message{% endblock %}
+
+{% block content %}
+<div id="principal">
+    <h2>Signaler un message</h2>
+    <p><strong>{{ message.author.username }}</strong> : {{ message.content }}</p>
+    {% if error_message %}<p class="erreur">{{ error_message }}</p>{% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <p><label for="reason">Raison :</label> <input type="text" name="reason" id="reason" maxlength="200" required></p>
+        <p>
+            <button type="submit">Signaler</button>
+            <a href="{% url 'forum:room' message.room.id %}">Annuler</a>
+        </p>
+    </form>
+</div>
+{% endblock %}

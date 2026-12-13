@@ -3,7 +3,7 @@ var sort = "nom", order = "asc";
 // on demande au serveur la liste des salons filtree et triee
 function load_rooms()
 {
-    $.post(list_url, {search: $("#recherche").val(), sort: sort, order: order, csrfmiddlewaretoken: csrf}, function (data){
+    $.get(list_url, {search: $("#recherche").val(), sort: sort, order: order}, function (data){
         $("#salons").html(data);
     });
 }

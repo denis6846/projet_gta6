@@ -8,10 +8,10 @@
         </p>
         <p class="msg-texte">{{ message.content }}</p>
         {% if message.author == user or is_modo %}
-        <button type="button" onclick="delete_message({{ message.id }})">Supprimer</button>
+        <a class="msg-action" href="{% url 'forum:delete_message' message.id %}">Supprimer</a>
         {% endif %}
         {% if user.is_authenticated and message.author != user %}
-        <button type="button" onclick="report_message({{ message.id }})">Signaler</button>
+        <a class="msg-action" href="{% url 'forum:report_message' message.id %}">Signaler</a>
         {% endif %}
     </div>
 </li>

@@ -58,7 +58,6 @@
 {% block js %}
 <script>
     var list_url = "{% url 'forum:room_list' %}";
-    var csrf = "{{ csrf_token }}";
 </script>
 <script src="{% static 'forum/js/salons.js' %}"></script>
 {% endblock %}

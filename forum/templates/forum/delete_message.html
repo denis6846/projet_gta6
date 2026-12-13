@@ -1,0 +1,17 @@
+{% extends "baseLayout.html" %}
+
+{% block title %}Supprimer un message{% endblock %}
+
+{% block content %}
+<div id="principal">
+    <h2>Supprimer ce message ?</h2>
+    <p><strong>{{ message.author.username }}</strong> : {{ message.content }}</p>
+    <form method="post">
+        {% csrf_token %}
+        <p>
+            <button type="submit">Supprimer</button>
+            <a href="{% url 'forum:room' message.room.id %}">Annuler</a>
+        </p>
+    </form>
+</div>
+{% endblock %}

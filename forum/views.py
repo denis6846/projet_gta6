@@ -2,7 +2,7 @@ from datetime import timedelta
 
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import Group, User
-from django.http import HttpResponse, HttpResponseRedirect
+from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.utils import timezone
@@ -52,9 +52,9 @@ def index(request):
 
 # appelee par salons.js a chaque recherche ou tri
 def room_list(request):
-    search = request.POST.get('search', '')
-    sort = request.POST.get('sort', 'nom')
-    order = request.POST.get('order', 'asc')
+    search = request.GET.get('search', '')
+    sort = request.GET.get('sort', 'nom')
+    order = request.GET.get('order', 'asc')
     return render(request, 'forum/room_list.html', {'categories': get_categories(search, sort, order)})
 
 
@@ -66,17 +66,25 @@ def trailers(request):
     return render(request, 'forum/trailers.html', context)
 
 
-def room(request, room_id):
-    room = get_object_or_404(Room, id=room_id)
+# contexte de la page d'un salon (utilise par room et send_message)
+def room_context(request, room, error_message):
     can_post = False
     if request.user.is_authenticated and not request.user.profile.is_muted():
         if not room.is_locked or is_moderator(request.user):
             can_post = True
-    context = {
+    return {
         'room': room,
         'rooms': Room.objects.order_by('name'),
         'can_post': can_post,
+        'error_message': error_message,
     }
+
+
+def room(request, room_id):
+    room = get_object_or_404(Room, id=room_id)
+    context = room_context(request, room, '')
+    if request.GET.get('signale') == '1':
+        context['info_message'] = 'Message signalé.'
     return render(request, 'forum/room.html', context)
 
 
@@ -94,11 +102,13 @@ def create_room(request):
     return render(request, 'forum/create_room.html', {'form': form})
 
 
-# ---- appelees par chat.js
+# ---- messages
+
+# appelee par chat.js toutes les 2 secondes
 
 def room_messages(request, room_id):
     room = get_object_or_404(Room, id=room_id)
-    order = request.POST.get('order', 'old')
+    order = request.GET.get('order', 'old')
     last_messages = list(room.messages.order_by('-created_at')[:50])
     if order == 'old':
         last_messages.reverse()
@@ -112,43 +122,55 @@ def room_messages(request, room_id):
 def send_message(request, room_id):
     room = get_object_or_404(Room, id=room_id)
     user = request.user
-    content = request.POST.get('content', '').strip()
-
     if request.method != 'POST':
-        return HttpResponse('Erreur.')
+        return HttpResponseRedirect(reverse('forum:room', args=(room.id,)))
+
+    content = request.POST.get('content', '').strip()
+    error_message = ''
     if not user.is_authenticated:
-        return HttpResponse('Connecte-toi pour écrire.')
-    if user.profile.is_muted():
-        return HttpResponse('Tu es en sourdine.')
-    if room.is_locked and not is_moderator(user):
-        return HttpResponse('Ce salon est verrouillé.')
-    if content == '' or len(content) > 1000:
-        return HttpResponse('Message vide ou trop long.')
+        error_message = 'Connecte-toi pour écrire.'
+    elif user.profile.is_muted():
+        error_message = 'Tu es en sourdine.'
+    elif room.is_locked and not is_moderator(user):
+        error_message = 'Ce salon est verrouillé.'
+    elif content == '' or len(content) > 1000:
+        error_message = 'Message vide ou trop long.'
+
+    if error_message != '':
+        return render(request, 'forum/room.html', room_context(request, room, error_message))
 
     message = Message(room=room, author=user, content=content)
     message.save()
-    return HttpResponse('ok')
+    return HttpResponseRedirect(reverse('forum:room', args=(room.id,)))
 
 
+@login_required
 def delete_message(request, message_id):
     message = get_object_or_404(Message, id=message_id)
-    if request.method != 'POST':
-        return HttpResponse('Erreur.')
+    room_url = reverse('forum:room', args=(message.room.id,))
     if request.user != message.author and not is_moderator(request.user):
-        return HttpResponse('Action interdite.')
-    message.delete()
-    return HttpResponse('ok')
+        return HttpResponseRedirect(room_url)
+    if request.method == 'POST':
+        message.delete()
+        return HttpResponseRedirect(room_url)
+    return render(request, 'forum/delete_message.html', {'message': message})
 
 
+@login_required
 def report_message(request, message_id):
     message = get_object_or_404(Message, id=message_id)
-    if request.method != 'POST':
-        return HttpResponse('Erreur.')
-    if not request.user.is_authenticated:
-        return HttpResponse('Connecte-toi pour signaler.')
-    report = Report(message=message, reporter=request.user, reason=request.POST.get('reason', '')[:200])
-    report.save()
-    return HttpResponse('ok')
+    room_url = reverse('forum:room', args=(message.room.id,))
+    if request.method == 'POST':
+        reason = request.POST.get('reason', '').strip()
+        if reason == '':
+            return render(request, 'forum/report_message.html', {
+                'message': message,
+                'error_message': 'Indique une raison.',
+            })
+        report = Report(message=message, reporter=request.user, reason=reason[:200])
+        report.save()
+        return HttpResponseRedirect(room_url + '?signale=1')
+    return render(request, 'forum/report_message.html', {'message': message})
 
 
 # ---- moderation
