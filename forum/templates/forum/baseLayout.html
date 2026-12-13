@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <title>{% block title %}{% endblock %} - Vice City Hub</title>
     {% block styles %}
-    <link rel="stylesheet" href="{% static 'forum/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'forum/style.css' %}">
     {% endblock %}
 </head>
 <body>
@@ -47,7 +47,7 @@
     <footer>Vice City Hub - ENSISA IR 1A</footer>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="{% static 'forum/js/main.js' %}"></script>
     {% block js %}{% endblock %}
+    <script src="{% static 'forum/myscript.js' %}"></script>
 </body>
 </html>

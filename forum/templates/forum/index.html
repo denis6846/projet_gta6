@@ -1,5 +1,4 @@
-{% extends "baseLayout.html" %}
-{% load static %}
+{% extends "forum/baseLayout.html" %}
 
 {% block title %}Accueil{% endblock %}
 
@@ -59,5 +58,4 @@
 <script>
     var list_url = "{% url 'forum:room_list' %}";
 </script>
-<script src="{% static 'forum/js/salons.js' %}"></script>
 {% endblock %}

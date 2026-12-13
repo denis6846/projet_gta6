@@ -1,5 +1,4 @@
-{% extends "baseLayout.html" %}
-{% load static %}
+{% extends "forum/baseLayout.html" %}
 
 {% block title %}{{ room.name }}{% endblock %}
 
@@ -63,5 +62,4 @@
 <script>
     var messages_url = "{% url 'forum:room_messages' room.id %}";
 </script>
-<script src="{% static 'forum/js/chat.js' %}"></script>
 {% endblock %}
