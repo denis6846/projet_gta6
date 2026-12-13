@@ -3,10 +3,10 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# en ligne, la cle et DEBUG viennent des variables d'environnement d'alwaysdata
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-gta6-7x!q2@vicecity-ensisa-2026')
+SECRET_KEY = 'django-insecure-gta6-7x!q2@vicecity-ensisa-2026'
 
-DEBUG = os.environ.get('DJANGO_DEBUG', '1') == '1'
+# a mettre a False sur le serveur (TD9, partie 4)
+DEBUG = True
 
 ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'temel.alwaysdata.net']
 
