@@ -36,6 +36,12 @@
              data-report-url="{% url 'forum:api_report' 0 %}"
              data-logged-in="{% if user.is_authenticated %}oui{% endif %}">
 
+            <p id="tri-messages">
+                Trier les messages :
+                <button type="button" id="tri-anciens" class="choisi">Plus anciens d'abord</button>
+                <button type="button" id="tri-recents">Plus récents d'abord</button>
+            </p>
+
             {# Les messages sont ajoutés ici par chat.js #}
             <ul id="chat-log">
                 <li>Chargement des messages...</li>
@@ -48,6 +54,7 @@
                     {% csrf_token %}
                     <textarea id="chat-input" rows="2" maxlength="1000" placeholder="Écris un message... (Entrée pour envoyer)"></textarea>
                     <button type="submit">Envoyer</button>
+                    <p id="compteur">0 / 1000 caractères</p>
                 </form>
             {% elif not user.is_authenticated %}
                 <p><a href="{% url 'accounts:login' %}">Connecte-toi</a> pour participer à la discussion.</p>
@@ -62,5 +69,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{% static 'forum/js/chat.js' %}?v=3"></script>
+<script src="{% static 'forum/js/chat.js' %}?v=4"></script>
 {% endblock %}

@@ -376,6 +376,38 @@ iframe {
     vertical-align: middle;
 }
 
+/* Barre de recherche et de tri des salons (accueil) */
+#outils-salons {
+    background-color: #FFFFFF;
+    border-radius: 15px;
+    padding: 10px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px #CCCCCC;
+}
+
+#outils-salons label {
+    width: auto;
+    margin-right: 10px;
+}
+
+#recherche {
+    width: 300px;
+}
+
+/* Bouton de tri actuellement choisi */
+.choisi {
+    background-color: #2B1640;
+    color: #FFFFFF;
+}
+
+#tri-messages {
+    margin-bottom: 10px;
+}
+
+#compteur {
+    font-size: 12px;
+}
+
 /* Classe pour cacher un élément (utilisée par le JavaScript) */
 .cache {
     display: none;
@@ -517,6 +549,15 @@ footer {
 
 .nuit .message {
     background-color: #3B1D5A;
+}
+
+.nuit #outils-salons {
+    background-color: #2B1640;
+    box-shadow: 0 5px 15px #000000;
+}
+
+.nuit .choisi {
+    background-color: #FF6FA8;
 }
 
 .nuit .bouton {

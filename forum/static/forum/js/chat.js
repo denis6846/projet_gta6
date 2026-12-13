@@ -11,6 +11,7 @@ var estConnecte = $('#chat').data('logged-in') === 'oui';
 var jetonCsrf = $('input[name=csrfmiddlewaretoken]').val();
 
 var dernierJson = '';  // pour ne redessiner la liste que si elle a changé
+var ordre = 'anciens'; // ordre d'affichage : 'anciens' (plus anciens d'abord) ou 'recents'
 
 
 // ---------- Afficher les messages
@@ -73,6 +74,15 @@ function chargerMessages() {
         // Était-on tout en bas de la liste ? (sinon l'utilisateur lit d'anciens messages)
         var etaitEnBas = liste[0].scrollHeight - liste.scrollTop() - liste.innerHeight() < 80;
 
+        // Tri des messages par date, comme le tri du TP3
+        data.messages.sort(function (a, b) {
+            var resultat = new Date(a.date) - new Date(b.date);  // négatif si a est plus ancien
+            if (ordre === 'recents') {
+                return -resultat;
+            }
+            return resultat;
+        });
+
         liste.empty();
         if (data.messages.length === 0) {
             liste.append('<li>Aucun message pour le moment. Lance la discussion !</li>');
@@ -81,7 +91,8 @@ function chargerMessages() {
             liste.append(creerMessage(message));
         }
 
-        if (etaitEnBas) {
+        // Plus anciens d'abord : le dernier message est en bas, on descend
+        if (ordre === 'anciens' && etaitEnBas) {
             liste.scrollTop(liste[0].scrollHeight);
         }
     }).fail(function () {
@@ -109,9 +120,8 @@ function envoyerMessage() {
     $.post(urlEnvoyer, {content: texte, csrfmiddlewaretoken: jetonCsrf})
         .done(function () {
             $('#chat-input').val('');
+            mettreAJourCompteur();
             chargerMessages();
-            var liste = $('#chat-log');
-            liste.scrollTop(liste[0].scrollHeight);
         })
         .fail(afficherErreur);
 }
@@ -138,7 +148,36 @@ function signalerMessage(id) {
 }
 
 
+// ---------- Tri des messages et compteur de caractères
+
+function changerOrdre(nouvelOrdre, bouton) {
+    ordre = nouvelOrdre;
+    $('#tri-messages button').removeClass('choisi');
+    $(bouton).addClass('choisi');
+    dernierJson = '';   // force le réaffichage de la liste dans le nouvel ordre
+    chargerMessages();
+    if (ordre === 'recents') {
+        $('#chat-log').scrollTop(0);  // les plus récents sont en haut
+    }
+}
+
+function mettreAJourCompteur() {
+    var nb = $('#chat-input').val().length;
+    $('#compteur').text(nb + ' / 1000 caractères');
+    // En rouge quand on approche de la limite
+    if (nb > 900) {
+        $('#compteur').addClass('erreur');
+    } else {
+        $('#compteur').removeClass('erreur');
+    }
+}
+
+
 // ---------- Événements
+
+$('#tri-anciens').click(function () { changerOrdre('anciens', this); });
+$('#tri-recents').click(function () { changerOrdre('recents', this); });
+$('#chat-input').on('input', mettreAJourCompteur);  // à chaque lettre tapée
 
 $('#chat-form').submit(function (event) {
     event.preventDefault();  // empêche le rechargement de la page

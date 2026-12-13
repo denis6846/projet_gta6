@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Accueil{% endblock %}
 
@@ -18,13 +19,30 @@
             {% endif %}
 
             <h2>Salons de discussion</h2>
+
+            {# Recherche et tri des salons : géré par salons.js, sans recharger la page #}
+            <div id="outils-salons">
+                <p>
+                    <label for="recherche">Rechercher un salon :</label>
+                    <input type="text" id="recherche" placeholder="ex : vice" />
+                </p>
+                <p>
+                    Trier :
+                    <button type="button" id="tri-nom-az">Nom A-Z</button>
+                    <button type="button" id="tri-nom-za">Nom Z-A</button>
+                    <button type="button" id="tri-plus">Plus de messages</button>
+                    <button type="button" id="tri-moins">Moins de messages</button>
+                </p>
+                <p id="aucun-resultat" class="cache">Aucun salon ne correspond à ta recherche.</p>
+            </div>
             {% for category in categories %}
                 <div class="categorie">
                     <h3>{{ category.name }}</h3>
                     <p class="description">{{ category.description }}</p>
                     <ul>
                         {% for room in category.rooms.all %}
-                            <li>
+                            {# data-nom et data-messages : lus par salons.js pour trier et filtrer #}
+                            <li class="salon" data-nom="{{ room.name|lower }}" data-messages="{{ room.messages.count }}">
                                 <a href="{{ room.get_absolute_url }}">{{ room.name }}</a>
                                 {% if room.is_locked %}(verrouillé){% endif %}
                                 - {{ room.description }} ({{ room.messages.count }} messages)
@@ -57,4 +75,8 @@
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'forum/js/salons.js' %}?v=4"></script>
 {% endblock %}

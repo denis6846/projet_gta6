@@ -81,6 +81,7 @@ class Message(models.Model):
             'role': profile.role(),
             'content': self.content,
             'time': localtime(self.created_at).strftime('%d/%m %H:%M'),
+            'date': self.created_at.isoformat(),  # date complète, utilisée pour trier en JavaScript
             'can_delete': can_delete,
             'is_mine': user == self.author,
         }
