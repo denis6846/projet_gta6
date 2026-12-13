@@ -8,6 +8,7 @@
     <p>{{ room.category.name }}</p>
     <h2>{{ room.name }} <span id="lock-badge" {% if not room.is_locked %}class="cache"{% endif %}>(verrouillé)</span></h2>
     <p>{{ room.description }}</p>
+    {% if room.created_by %}<p>Salon créé par {{ room.created_by.username }}</p>{% endif %}
 </div>
 
 <div id="contenu">

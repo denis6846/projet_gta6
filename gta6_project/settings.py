@@ -16,8 +16,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'accounts.apps.AccountsConfig',
-    'forum.apps.ForumConfig',
+    'accounts',  # nos deux applications
+    'forum',
 ]
 
 MIDDLEWARE = [
