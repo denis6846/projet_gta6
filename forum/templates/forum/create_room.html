@@ -3,18 +3,14 @@
 {% block title %}Créer un salon{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-7 col-lg-6">
-        <div class="card vch-card">
-            <div class="card-body p-4">
-                <h1 class="h3 mb-3">#️⃣ Créer un salon</h1>
-                <form method="post" novalidate>
-                    {% csrf_token %}
-                    {% include "_form_fields.html" %}
-                    <button class="btn btn-vch w-100">Créer le salon</button>
-                </form>
-            </div>
-        </div>
+<div id="contenu">
+    <div id="principal">
+        <h2>Créer un salon</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% include "_form_fields.html" %}
+            <p><button type="submit">Créer le salon</button></p>
+        </form>
     </div>
 </div>
 {% endblock %}

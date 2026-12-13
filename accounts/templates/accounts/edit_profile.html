@@ -3,22 +3,16 @@
 {% block title %}Modifier mon profil{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-7 col-lg-6">
-        <div class="card vch-card">
-            <div class="card-body p-4">
-                <h1 class="h3 mb-3">✏️ Modifier mon profil</h1>
-                <div class="text-center mb-3">
-                    {% include "forum/_avatar.html" with profile=user.profile size="lg" %}
-                </div>
-                {# enctype obligatoire pour envoyer un fichier (la photo) #}
-                <form method="post" enctype="multipart/form-data" novalidate>
-                    {% csrf_token %}
-                    {% include "_form_fields.html" %}
-                    <button class="btn btn-vch w-100">Enregistrer</button>
-                </form>
-            </div>
-        </div>
+<div id="contenu">
+    <div id="principal">
+        <h2>Modifier mon profil</h2>
+        <p>{% include "forum/_avatar.html" with profile=user.profile taille="grand" %}</p>
+        {# enctype obligatoire pour pouvoir envoyer un fichier (la photo) #}
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% include "_form_fields.html" %}
+            <p><button type="submit">Enregistrer</button></p>
+        </form>
     </div>
 </div>
 {% endblock %}

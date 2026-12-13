@@ -12,7 +12,6 @@ class Category(models.Model):
     """Une catégorie regroupe plusieurs salons (ex : « Leonida & Vice City »)."""
     name = models.CharField('nom', max_length=80)
     description = models.CharField('description', max_length=200, blank=True)
-    emoji = models.CharField(max_length=8, default='🌴')
     position = models.IntegerField('ordre', default=0)
 
     class Meta:

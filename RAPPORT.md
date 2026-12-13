@@ -2,7 +2,7 @@
 
 **Groupe :** NOM1, NOM2, NOM3 — ENSISA IR 1A
 **Adresse du serveur :** http://temel.alwaysdata.net/
-**Technologies :** Django (serveur), JavaScript + jQuery (client), Bootstrap 5 (mise en page)
+**Technologies :** Django (serveur), JavaScript + jQuery (client), HTML et CSS écrits à la main (mise en page)
 
 > Brouillon à compléter : remplacer « Qui : ... » et ajouter une capture d'écran (du site, pas du code) sous chaque fonctionnalité.
 
@@ -37,36 +37,24 @@ Toutes les vérifications sont faites côté serveur (Python), car le JavaScript
 ## 5. Modération
 **Qui :** ...
 **Capture :** l'espace modération
-- Un membre peut signaler un message (🚩) ; les modérateurs voient les signalements et suppriment le message ou ignorent le signalement.
+- Un membre peut signaler un message (bouton « Signaler ») ; les modérateurs voient les signalements et suppriment le message ou ignorent le signalement.
 - L'auteur d'un message ou un modérateur peut le supprimer.
 - Sourdine d'1 heure (le membre peut lire mais pas écrire), bannissement (le compte est désactivé et ne peut plus se connecter), et l'inverse.
 - Verrouillage d'un salon : plus personne ne peut y écrire, sauf les modérateurs.
 - Filtre de mots interdits : ils sont remplacés par des étoiles avant l'enregistrement.
 
-## 6. Émojis
-**Qui :** ...
-**Capture :** le sélecteur d'émojis ouvert
-Le bouton 😀 ouvre une grille de 40 émojis créée par `emoji.js` ; un clic ajoute l'émoji au message. Les codes courts sont remplacés pendant la frappe (`:fire:` → 🔥, `:palm:` → 🌴…).
-
-## 7. Mode jour / nuit
+## 6. Mode jour / nuit
 **Qui :** ...
 **Capture :** la même page dans les deux modes
-Bootstrap 5.3 change toutes ses couleurs selon l'attribut `data-bs-theme` de la balise `<html>` (`dark` ou `light`). La fonction `changerTheme()` de `main.js` change cet attribut et enregistre le choix dans le `localStorage` du navigateur pour s'en souvenir à la prochaine visite.
+Le bouton « Mode nuit » du menu appelle la fonction `changerTheme()` de `main.js`. Elle ajoute la classe `nuit` à la balise `<body>` (ou l'enlève), et le CSS a des règles `.nuit` qui changent les couleurs du fond et du texte. Le choix est enregistré dans le `localStorage` du navigateur pour s'en souvenir à la prochaine visite.
 
-## 8. Utilisation d'API publiques
-**Qui :** ...
-**Capture :** les deux encadrés de la page d'accueil
-- **Open-Meteo** : la météo actuelle de Miami (la ville qui inspire Vice City), sans clé d'API.
-- **Wikipédia** : le résumé de l'article « Grand Theft Auto VI ».
-Les deux sont appelées depuis le navigateur avec `$.getJSON` (`home.js`). Si l'API ne répond pas, un message d'erreur s'affiche à la place.
-
-## 9. Trailers officiels (vidéos YouTube)
+## 7. Trailers officiels (vidéos YouTube)
 **Qui :** ...
 **Capture :** la page Trailers
-La page `/trailers/` affiche les vidéos officielles de la chaîne YouTube de Rockstar (Trailer 1, Trailer 2, trailer de lancement, « Out Now ») dans des balises `<iframe>`. Le premier trailer est aussi affiché sur la page d'accueil, et un bouton mène au salon # Trailers.
+La page `/trailers/` affiche les vidéos officielles de la chaîne YouTube de Rockstar (Trailer 1, Trailer 2, trailer de lancement, « Out Now ») dans des balises `<iframe>`. Le premier trailer est aussi affiché sur la page d'accueil, avec un lien vers le salon Trailers pour en discuter.
 Les vidéos sont stockées dans le modèle `Trailer` (titre, identifiant YouTube, description) : l'admin peut en ajouter une dans `/admin/` sans toucher au code.
 
-## 10. Profils utilisateurs et photos de profil
+## 8. Profils utilisateurs et photos de profil
 **Qui :** ...
 **Capture :** une page de profil
 Chaque membre a une page publique : rôle, bio, personnage préféré, plateforme, nombre de messages. La photo est envoyée par un formulaire avec `enctype="multipart/form-data"` et vérifiée côté serveur (format et 2 Mo maximum). Sans photo, on affiche les 2 premières lettres du pseudo.

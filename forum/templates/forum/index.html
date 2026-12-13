@@ -1,86 +1,60 @@
 {% extends "base.html" %}
-{% load static %}
 
 {% block title %}Accueil{% endblock %}
 
 {% block content %}
-<section class="vch-hero mb-4">
-    <p class="vch-kicker mb-1">Grand Theft Auto VI · Leonida</p>
-    <h1 class="vch-title">Le QG des fans de GTA 6</h1>
-    <p class="lead mb-3">Trailers, théories sur la map, Lucia & Jason, braquages : choisis un salon et discute en direct avec la communauté.</p>
-    {% if user.is_authenticated %}
-    <a class="btn btn-vch btn-lg" href="{% url 'forum:create_room' %}">Créer un salon</a>
-    {% else %}
-    <a class="btn btn-vch btn-lg" href="{% url 'accounts:signup' %}">Rejoindre Vice City</a>
-    {% endif %}
-</section>
-
-<div class="row g-4">
-    <div class="col-lg-8">
-        {# Le dernier trailer, dans un lecteur YouTube #}
-        {% if latest_trailer %}
-        <section class="card vch-card mb-4">
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <h2 class="h5 mb-0">🎬 {{ latest_trailer.title }}</h2>
-                <a class="small" href="{% url 'forum:trailers' %}">Tous les trailers →</a>
-            </div>
-            <div class="ratio ratio-16x9">
-                <iframe src="{{ latest_trailer.embed_url }}" title="{{ latest_trailer.title }}" allowfullscreen></iframe>
-            </div>
-        </section>
-        {% endif %}
-
-        <h2 class="h4 mb-3">Salons de discussion</h2>
-        {% for category in categories %}
-        <section class="card vch-card mb-3">
-            <div class="card-header">
-                <h3 class="h5 mb-0">{{ category.emoji }} {{ category.name }}</h3>
-                <p class="small mb-0 opacity-75">{{ category.description }}</p>
-            </div>
-            <ul class="list-group list-group-flush">
-                {% for room in category.rooms.all %}
-                <li class="list-group-item">
-                    <a class="fw-semibold" href="{{ room.get_absolute_url }}"># {{ room.name }}</a>
-                    {% if room.is_locked %}<span class="badge text-bg-secondary">🔒 verrouillé</span>{% endif %}
-                    <span class="small opacity-75">— {{ room.description }} ({{ room.messages.count }} messages)</span>
-                </li>
-                {% endfor %}
-            </ul>
-        </section>
-        {% empty %}
-        <p>Aucun salon. Lance « python manage.py peupler ».</p>
-        {% endfor %}
-    </div>
-
-    <aside class="col-lg-4">
-        <section class="card vch-card mb-3">
-            <div class="card-body">
-                <h2 class="h6">📊 Le forum</h2>
-                <p class="mb-0">👥 {{ nb_members }} membres · 💬 {{ nb_messages }} messages</p>
-            </div>
-        </section>
-
-        {# API publique n°1 : la météo de Miami (la vraie ville derrière Vice City) #}
-        <section class="card vch-card mb-3">
-            <div class="card-body">
-                <h2 class="h6">☀️ Météo à Vice City (Miami, en vrai)</h2>
-                <div id="weather">Chargement…</div>
-                <p class="vch-source mb-0">Source : open-meteo.com</p>
-            </div>
-        </section>
-
-        {# API publique n°2 : le résumé de l'article Wikipédia sur le jeu #}
-        <section class="card vch-card mb-3">
-            <div class="card-body">
-                <h2 class="h6">📖 GTA VI sur Wikipédia</h2>
-                <div id="wiki">Chargement…</div>
-                <p class="vch-source mb-0">Source : wikipedia.org</p>
-            </div>
-        </section>
-    </aside>
+<div id="intro">
+    <p>Bienvenue sur Vice City Hub, le forum pour parler de Grand Theft Auto VI.</p>
+    <p>Trailers, théories sur la map, Lucia et Jason, braquages : choisis un salon et discute en direct avec les autres fans.</p>
 </div>
-{% endblock %}
 
-{% block scripts %}
-<script src="{% static 'forum/js/home.js' %}"></script>
+<div id="contenu">
+    <div id="principal">
+        <div id="gauche">
+            {% if latest_trailer %}
+                <h2>Dernier trailer : {{ latest_trailer.title }}</h2>
+                <iframe width="600" height="338" src="{{ latest_trailer.embed_url }}" title="{{ latest_trailer.title }}" allowfullscreen></iframe>
+                <p class="lien-droite"><a href="{% url 'forum:trailers' %}">Voir tous les trailers</a></p>
+            {% endif %}
+
+            <h2>Salons de discussion</h2>
+            {% for category in categories %}
+                <div class="categorie">
+                    <h3>{{ category.name }}</h3>
+                    <p class="description">{{ category.description }}</p>
+                    <ul>
+                        {% for room in category.rooms.all %}
+                            <li>
+                                <a href="{{ room.get_absolute_url }}">{{ room.name }}</a>
+                                {% if room.is_locked %}(verrouillé){% endif %}
+                                - {{ room.description }} ({{ room.messages.count }} messages)
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% empty %}
+                <p>Aucun salon. Lance « python manage.py peupler ».</p>
+            {% endfor %}
+        </div>
+
+        <div id="droite">
+            <h3>C'est quoi GTA VI ?</h3>
+            <p>Grand Theft Auto VI est le nouveau jeu en monde ouvert de Rockstar Games, sur PS5 et Xbox Series X|S.</p>
+            <p>L'histoire se passe dans l'État de Leonida, une version de la Floride façon GTA, avec Vice City (inspirée de Miami), ses plages, ses néons et ses marais.</p>
+            <p>Pour la première fois, on suit un duo de héros : Lucia et Jason, deux complices qui enchaînent les coups à la manière de Bonnie et Clyde.</p>
+
+            <h3>Le forum</h3>
+            <ul>
+                <li>{{ nb_members }} membres</li>
+                <li>{{ nb_messages }} messages</li>
+            </ul>
+
+            {% if user.is_authenticated %}
+                <p><a class="bouton" href="{% url 'forum:create_room' %}">Créer un salon</a></p>
+            {% else %}
+                <p><a class="bouton" href="{% url 'accounts:signup' %}">Rejoindre le forum</a></p>
+            {% endif %}
+        </div>
+    </div>
+</div>
 {% endblock %}

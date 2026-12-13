@@ -3,20 +3,15 @@
 {% block title %}Inscription{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-7 col-lg-6">
-        <div class="card vch-card">
-            <div class="card-body p-4">
-                <h1 class="h3 mb-3">🌴 Rejoindre Vice City Hub</h1>
-                <form method="post" novalidate>
-                    {% csrf_token %}
-                    {% include "_form_fields.html" %}
-                    <button class="btn btn-vch w-100">Créer mon compte</button>
-                </form>
-                <p class="mt-3 mb-0 small">Déjà inscrit ?
-                    <a href="{% url 'accounts:login' %}">Connecte-toi</a></p>
-            </div>
-        </div>
+<div id="contenu">
+    <div id="principal">
+        <h2>Inscription</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% include "_form_fields.html" %}
+            <p><button type="submit">Créer mon compte</button></p>
+        </form>
+        <p>Déjà inscrit ? <a href="{% url 'accounts:login' %}">Connecte-toi</a></p>
     </div>
 </div>
 {% endblock %}

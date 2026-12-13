@@ -3,82 +3,89 @@
 {% block title %}Modération{% endblock %}
 
 {% block content %}
-<h1 class="h3 mb-4">👮 Espace modération</h1>
+<div id="contenu">
+    <div id="principal">
+        <h2>Espace modération</h2>
 
-{# ---------- 1. Les signalements envoyés par les membres #}
-<h2 class="h5">🚩 Signalements</h2>
-{% for report in reports %}
-<div class="card vch-card mb-2">
-    <div class="card-body">
-        <p class="small mb-1 opacity-75">Signalé par <strong>{{ report.reporter.username }}</strong> dans # {{ report.message.room.name }}</p>
-        <p class="mb-1"><strong>{{ report.message.author.username }}</strong> : {{ report.message.content }}</p>
-        <p class="small mb-2">Raison : {{ report.reason }}</p>
-        <form method="post" action="{% url 'forum:handle_report' report.id %}">
-            {% csrf_token %}
-            <button name="action" value="delete" class="btn btn-sm btn-danger">Supprimer le message</button>
-            <button name="action" value="ignore" class="btn btn-sm btn-outline-secondary">Ignorer</button>
-        </form>
+        {# ---------- 1. Les signalements envoyés par les membres #}
+        <h3>Signalements</h3>
+        {% for report in reports %}
+            <div class="signalement">
+                <p>Signalé par <strong>{{ report.reporter.username }}</strong> dans le salon {{ report.message.room.name }}</p>
+                <p><strong>{{ report.message.author.username }}</strong> : {{ report.message.content }}</p>
+                <p>Raison : {{ report.reason }}</p>
+                <form method="post" action="{% url 'forum:handle_report' report.id %}">
+                    {% csrf_token %}
+                    <button type="submit" name="action" value="delete">Supprimer le message</button>
+                    <button type="submit" name="action" value="ignore">Ignorer</button>
+                </form>
+            </div>
+        {% empty %}
+            <p>Aucun signalement.</p>
+        {% endfor %}
+
+        {# ---------- 2. Les membres : sourdine, bannissement, rôle #}
+        <h3>Membres</h3>
+        <table>
+            <tr>
+                <th>Membre</th>
+                <th>Rôle</th>
+                <th>État</th>
+                <th>Actions</th>
+            </tr>
+            {% for member in members %}
+                <tr>
+                    <td><a href="{% url 'accounts:profile' member.username %}">{{ member.username }}</a></td>
+                    <td>{{ member.profile.role }}</td>
+                    <td>
+                        {% if not member.is_active %}Banni
+                        {% elif member.profile.is_muted %}En sourdine
+                        {% else %}OK{% endif %}
+                    </td>
+                    <td>
+                        {% if not member.is_superuser %}
+                            <form method="post" action="{% url 'forum:sanction' member.id %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="minutes" value="60" />
+                                <button type="submit" name="action" value="mute">Sourdine 1 h</button>
+                                <button type="submit" name="action" value="unmute">Fin sourdine</button>
+                                {% if member.is_active %}
+                                    <button type="submit" name="action" value="ban">Bannir</button>
+                                {% else %}
+                                    <button type="submit" name="action" value="unban">Débannir</button>
+                                {% endif %}
+                            </form>
+                            {% if user.is_superuser %}
+                                <form method="post" action="{% url 'forum:toggle_moderator' member.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit">{% if member.profile.is_moderator %}Retirer modo{% else %}Nommer modo{% endif %}</button>
+                                </form>
+                            {% endif %}
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+
+        {# ---------- 3. Les salons : verrouiller / déverrouiller #}
+        <h3>Salons</h3>
+        <table>
+            <tr>
+                <th>Salon</th>
+                <th>Action</th>
+            </tr>
+            {% for room in rooms %}
+                <tr>
+                    <td><a href="{{ room.get_absolute_url }}">{{ room.name }}</a></td>
+                    <td>
+                        <form method="post" action="{% url 'forum:toggle_lock' room.slug %}">
+                            {% csrf_token %}
+                            <button type="submit">{% if room.is_locked %}Déverrouiller{% else %}Verrouiller{% endif %}</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
     </div>
 </div>
-{% empty %}
-<p class="opacity-75">✅ Aucun signalement.</p>
-{% endfor %}
-
-{# ---------- 2. Les membres : sourdine, bannissement, rôle #}
-<h2 class="h5 mt-4">👥 Membres</h2>
-<div class="table-responsive">
-    <table class="table align-middle">
-        <thead>
-            <tr><th>Membre</th><th>Rôle</th><th>État</th><th>Actions</th></tr>
-        </thead>
-        <tbody>
-            {% for member in members %}
-            <tr>
-                <td><a href="{% url 'accounts:profile' member.username %}">{{ member.username }}</a></td>
-                <td>{{ member.profile.role }}</td>
-                <td>
-                    {% if not member.is_active %}<span class="badge text-bg-danger">Banni</span>
-                    {% elif member.profile.is_muted %}<span class="badge text-bg-warning">🔇 En sourdine</span>
-                    {% else %}<span class="badge text-bg-success">OK</span>{% endif %}
-                </td>
-                <td>
-                    {% if not member.is_superuser %}
-                    <form method="post" action="{% url 'forum:sanction' member.id %}" class="d-inline">
-                        {% csrf_token %}
-                        <input type="hidden" name="minutes" value="60">
-                        <button name="action" value="mute" class="btn btn-sm btn-warning">🔇 Sourdine 1 h</button>
-                        <button name="action" value="unmute" class="btn btn-sm btn-outline-warning">🔈 Fin sourdine</button>
-                        {% if member.is_active %}
-                        <button name="action" value="ban" class="btn btn-sm btn-danger">⛔ Bannir</button>
-                        {% else %}
-                        <button name="action" value="unban" class="btn btn-sm btn-success">✅ Débannir</button>
-                        {% endif %}
-                    </form>
-                    {% if user.is_superuser %}
-                    <form method="post" action="{% url 'forum:toggle_moderator' member.id %}" class="d-inline">
-                        {% csrf_token %}
-                        <button class="btn btn-sm btn-outline-info">{% if member.profile.is_moderator %}Retirer modo{% else %}Nommer modo{% endif %}</button>
-                    </form>
-                    {% endif %}
-                    {% endif %}
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-</div>
-
-{# ---------- 3. Les salons : verrouiller / déverrouiller #}
-<h2 class="h5 mt-4">#️⃣ Salons</h2>
-<ul class="list-group">
-    {% for room in rooms %}
-    <li class="list-group-item d-flex justify-content-between align-items-center">
-        <a href="{{ room.get_absolute_url }}"># {{ room.name }}</a>
-        <form method="post" action="{% url 'forum:toggle_lock' room.slug %}">
-            {% csrf_token %}
-            <button class="btn btn-sm btn-outline-warning">{% if room.is_locked %}🔓 Déverrouiller{% else %}🔒 Verrouiller{% endif %}</button>
-        </form>
-    </li>
-    {% endfor %}
-</ul>
 {% endblock %}

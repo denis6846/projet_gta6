@@ -10,23 +10,23 @@ from accounts.models import MODERATORS_GROUP
 from forum.models import Category, Message, Room, Trailer
 
 CATEGORIES = [
-    ('📰', 'Actus & Trailers', 'Les annonces de Rockstar, les trailers et les dates.', [
+    ('Actus & Trailers', 'Les annonces de Rockstar, les trailers et les dates.', [
         ('Trailers', 'Analyse image par image des trailers.'),
         ('Annonces Rockstar', 'Les infos officielles, rien que les infos officielles.'),
     ]),
-    ('🌴', 'Leonida & Vice City', "La map, les villes, les plages et les marais de l'État de Leonida.", [
+    ('Leonida & Vice City', "La map, les villes, les plages et les marais de l'État de Leonida.", [
         ('Vice City', 'Ocean Beach, les néons et la vie nocturne.'),
         ('Théories sur la map', 'Où commence la map, où finit-elle ?'),
     ]),
-    ('🎭', 'Personnages', 'Lucia, Jason et tous les autres.', [
+    ('Personnages', 'Lucia, Jason et tous les autres.', [
         ('Lucia & Jason', "Le duo façon Bonnie & Clyde : qui fait quoi dans l'histoire ?"),
     ]),
-    ('🎮', 'Gameplay & Online', 'Missions, braquages, voitures, et le futur GTA Online.', [
+    ('Gameplay & Online', 'Missions, braquages, voitures, et le futur GTA Online.', [
         ('Braquages', 'Les plans, les équipes, les techniques.'),
         ('GTA Online', 'Ce que vous attendez du nouveau mode en ligne.'),
         ('Voitures & véhicules', 'Le garage de rêve à Vice City.'),
     ]),
-    ('☕', 'Hors-sujet', 'Tout ce qui ne parle pas de GTA 6.', [
+    ('Hors-sujet', 'Tout ce qui ne parle pas de GTA 6.', [
         ('Le bar du Malibu', 'Discussion libre, dans le respect des autres.'),
     ]),
 ]
@@ -46,11 +46,11 @@ DEMO_USERS = [
 ]
 
 DEMO_MESSAGES = [
-    ('Trailers', 'lucia_fan', "Le plan de la plage dans le trailer 1 🔥 j'ai fait pause 10 fois"),
-    ('Trailers', 'jason_vc', 'Les reflets dans les flaques sont incroyables 😮'),
-    ('Trailers', 'modo_tommy', 'Rappel : pas de leaks non vérifiés dans ce salon 👮'),
-    ('Vice City', 'jason_vc', 'Qui a déjà repéré le meilleur spot pour le coucher de soleil ? 🌅'),
-    ('Lucia & Jason', 'lucia_fan', "Lucia c'est clairement la cerveau du duo 💅"),
+    ('Trailers', 'lucia_fan', "Le plan de la plage dans le trailer 1, j'ai fait pause 10 fois"),
+    ('Trailers', 'jason_vc', 'Les reflets dans les flaques sont incroyables'),
+    ('Trailers', 'modo_tommy', 'Rappel : pas de leaks non vérifiés dans ce salon'),
+    ('Vice City', 'jason_vc', 'Qui a déjà repéré le meilleur spot pour le coucher de soleil ?'),
+    ('Lucia & Jason', 'lucia_fan', "Lucia, c'est clairement le cerveau du duo"),
 ]
 
 
@@ -59,9 +59,9 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         # Catégories et salons
-        for position, (emoji, name, description, rooms) in enumerate(CATEGORIES):
+        for position, (name, description, rooms) in enumerate(CATEGORIES):
             category, created = Category.objects.get_or_create(
-                name=name, defaults={'emoji': emoji, 'description': description, 'position': position})
+                name=name, defaults={'description': description, 'position': position})
             for room_name, room_description in rooms:
                 Room.objects.get_or_create(
                     name=room_name, defaults={'description': room_description, 'category': category})

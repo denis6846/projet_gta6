@@ -1,86 +1,66 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}# {{ room.name }}{% endblock %}
+{% block title %}{{ room.name }}{% endblock %}
 
 {% block content %}
-<div class="row g-3">
-    {# Colonne de gauche : la liste des salons #}
-    <nav class="col-lg-3 d-none d-lg-block">
-        <div class="card vch-card">
-            <div class="card-body p-2">
-                <h2 class="h6 px-2 pt-1">Salons</h2>
-                <ul class="nav flex-column vch-room-nav">
-                    {% for other in rooms %}
-                    <li class="nav-item">
-                        <a class="nav-link {% if other.id == room.id %}active{% endif %}" href="{{ other.get_absolute_url }}"># {{ other.name }}</a>
-                    </li>
-                    {% endfor %}
-                </ul>
-            </div>
-        </div>
-    </nav>
+<div id="intro">
+    <p>{{ room.category.name }}</p>
+    <h2>{{ room.name }} <span id="lock-badge" {% if not room.is_locked %}class="cache"{% endif %}>(verrouillé)</span></h2>
+    <p>{{ room.description }}</p>
+</div>
 
-    <div class="col-lg-9">
-        {# Les adresses de l'API sont rangées dans des attributs data- pour chat.js #}
-        <section class="card vch-card vch-chat" id="chat"
-                 data-messages-url="{% url 'forum:api_messages' room.slug %}"
-                 data-post-url="{% url 'forum:api_post' room.slug %}"
-                 data-delete-url="{% url 'forum:api_delete' 0 %}"
-                 data-report-url="{% url 'forum:api_report' 0 %}"
-                 data-logged-in="{% if user.is_authenticated %}oui{% endif %}">
-            <header class="card-header d-flex justify-content-between align-items-start gap-2">
-                <div>
-                    <p class="small mb-0 opacity-75">{{ room.category.emoji }} {{ room.category.name }}</p>
-                    <h1 class="h4 mb-0"># {{ room.name }}
-                        <span id="lock-badge" class="badge text-bg-secondary fs-6 {% if not room.is_locked %}d-none{% endif %}">🔒 verrouillé</span>
-                    </h1>
-                    <p class="small mb-0">{{ room.description }}</p>
-                </div>
-                {% if user.is_authenticated and user.profile.is_moderator %}
+<div id="contenu">
+    <div id="principal">
+        {# Colonne de gauche : la liste des salons #}
+        <div id="liste-salons">
+            <h3>Salons</h3>
+            <ul>
+                {% for other in rooms %}
+                    <li><a href="{{ other.get_absolute_url }}" {% if other.id == room.id %}class="actif"{% endif %}>{{ other.name }}</a></li>
+                {% endfor %}
+            </ul>
+            {% if user.is_authenticated and user.profile.is_moderator %}
                 <form action="{% url 'forum:toggle_lock' room.slug %}" method="post">
                     {% csrf_token %}
-                    <button class="btn btn-sm btn-outline-warning">
-                        {% if room.is_locked %}🔓 Déverrouiller{% else %}🔒 Verrouiller{% endif %}
-                    </button>
+                    <button type="submit">{% if room.is_locked %}Déverrouiller{% else %}Verrouiller{% endif %} ce salon</button>
                 </form>
-                {% endif %}
-            </header>
+            {% endif %}
+        </div>
+
+        {# Colonne de droite : le chat. Les adresses de l'API sont rangées dans des attributs data- pour chat.js #}
+        <div id="chat"
+             data-messages-url="{% url 'forum:api_messages' room.slug %}"
+             data-post-url="{% url 'forum:api_post' room.slug %}"
+             data-delete-url="{% url 'forum:api_delete' 0 %}"
+             data-report-url="{% url 'forum:api_report' 0 %}"
+             data-logged-in="{% if user.is_authenticated %}oui{% endif %}">
 
             {# Les messages sont ajoutés ici par chat.js #}
-            <ol id="chat-log" class="vch-chat-log list-unstyled mb-0">
-                <li class="text-center opacity-75 py-4">Chargement des messages…</li>
-            </ol>
+            <ul id="chat-log">
+                <li>Chargement des messages...</li>
+            </ul>
 
-            <div class="card-footer">
-                <p id="chat-status" class="small text-warning mb-1"></p>
-                {% if can_post %}
-                <form id="chat-form" class="position-relative">
+            <p id="chat-status"></p>
+
+            {% if can_post %}
+                <form id="chat-form">
                     {% csrf_token %}
-                    <div class="input-group">
-                        <button type="button" id="emoji-button" class="btn btn-outline-secondary" title="Émojis">😀</button>
-                        <textarea id="chat-input" class="form-control" rows="1" maxlength="1000"
-                                  placeholder="Écris un message… (Entrée pour envoyer)"></textarea>
-                        <button type="submit" class="btn btn-vch">Envoyer</button>
-                    </div>
-                    <small class="opacity-75">Astuce : tape :fire: :car: :palm: … pour un émoji</small>
-                    {# Le sélecteur d'émojis, rempli par emoji.js #}
-                    <div id="emoji-picker" class="vch-emoji-picker d-none"></div>
+                    <textarea id="chat-input" rows="2" maxlength="1000" placeholder="Écris un message... (Entrée pour envoyer)"></textarea>
+                    <button type="submit">Envoyer</button>
                 </form>
-                {% elif not user.is_authenticated %}
-                <p class="mb-0"><a href="{% url 'accounts:login' %}">Connecte-toi</a> pour participer à la discussion.</p>
-                {% elif user.profile.is_muted %}
-                <p class="mb-0">🔇 Tu es en sourdine : tu peux lire mais pas écrire pour le moment.</p>
-                {% else %}
-                <p class="mb-0">🔒 Ce salon est verrouillé par la modération.</p>
-                {% endif %}
-            </div>
-        </section>
+            {% elif not user.is_authenticated %}
+                <p><a href="{% url 'accounts:login' %}">Connecte-toi</a> pour participer à la discussion.</p>
+            {% elif user.profile.is_muted %}
+                <p>Tu es en sourdine : tu peux lire mais pas écrire pour le moment.</p>
+            {% else %}
+                <p>Ce salon est verrouillé par la modération.</p>
+            {% endif %}
+        </div>
     </div>
 </div>
 {% endblock %}
 
 {% block scripts %}
-<script src="{% static 'forum/js/emoji.js' %}"></script>
-<script src="{% static 'forum/js/chat.js' %}"></script>
+<script src="{% static 'forum/js/chat.js' %}?v=3"></script>
 {% endblock %}

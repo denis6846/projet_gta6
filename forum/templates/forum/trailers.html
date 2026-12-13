@@ -3,30 +3,27 @@
 {% block title %}Trailers{% endblock %}
 
 {% block content %}
-<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
-    <h1 class="vch-title mb-0">🎬 Les trailers de GTA 6</h1>
+<div id="intro">
+    <p>Les vidéos officielles de GTA 6, publiées par Rockstar Games sur YouTube.</p>
     {% if trailers_room %}
-    <a class="btn btn-vch" href="{{ trailers_room.get_absolute_url }}">💬 En discuter dans # {{ trailers_room.name }}</a>
+        <p>Pour en parler, va dans le salon <a href="{{ trailers_room.get_absolute_url }}">{{ trailers_room.name }}</a>.</p>
     {% endif %}
 </div>
 
-<div class="row g-4">
-    {% for trailer in trailers %}
-    <div class="col-lg-6">
-        <div class="card vch-card h-100">
-            {# Lecteur YouTube intégré avec une balise iframe #}
-            <div class="ratio ratio-16x9">
-                <iframe src="{{ trailer.embed_url }}" title="{{ trailer.title }}" allowfullscreen></iframe>
+<div id="contenu">
+    <div id="principal">
+        <h2>Les trailers de GTA 6</h2>
+        {% for trailer in trailers %}
+            <div class="trailer">
+                <h3>{{ trailer.title }}</h3>
+                {# Lecteur YouTube intégré avec une balise iframe, comme au TP1 de Techno Web #}
+                <iframe width="450" height="253" src="{{ trailer.embed_url }}" title="{{ trailer.title }}" allowfullscreen></iframe>
+                <p>{{ trailer.description }}</p>
+                <p><a href="{{ trailer.watch_url }}" target="_blank">Voir sur YouTube</a></p>
             </div>
-            <div class="card-body">
-                <h2 class="h5">{{ trailer.title }}</h2>
-                <p class="mb-2">{{ trailer.description }}</p>
-                <a class="small" href="{{ trailer.watch_url }}" target="_blank">Voir sur YouTube ↗</a>
-            </div>
-        </div>
+        {% empty %}
+            <p>Aucun trailer. Lance « python manage.py peupler ».</p>
+        {% endfor %}
     </div>
-    {% empty %}
-    <p>Aucun trailer. Lance « python manage.py peupler ».</p>
-    {% endfor %}
 </div>
 {% endblock %}
