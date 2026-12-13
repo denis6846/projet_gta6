@@ -11,20 +11,9 @@ from accounts.models import MODERATORS_GROUP
 from .forms import RoomForm
 from .models import Category, Message, Report, Room, Trailer
 
-BANNED_WORDS = ['connard', 'connasse', 'pute', 'salope', 'fdp']
-
 
 def is_moderator(user):
     return user.is_authenticated and user.profile.is_moderator()
-
-
-# remplace les gros mots par des etoiles
-def censor(text):
-    words = text.split(' ')
-    for i in range(len(words)):
-        if words[i].lower() in BANNED_WORDS:
-            words[i] = '*' * len(words[i])
-    return ' '.join(words)
 
 
 def nb_messages(room):
@@ -136,7 +125,7 @@ def send_message(request, room_id):
     if content == '' or len(content) > 1000:
         return HttpResponse('Message vide ou trop long.')
 
-    message = Message(room=room, author=user, content=censor(content))
+    message = Message(room=room, author=user, content=content)
     message.save()
     return HttpResponse('ok')
 
