@@ -292,14 +292,8 @@ iframe {
     border-left: 3px solid #FF9A3C;
 }
 
-.msg .avatar {
-    vertical-align: top;
-    margin-right: 10px;
-}
-
 .msg-corps {
-    display: inline-block;
-    width: 650px;
+    width: 100%;
 }
 
 .msg-auteur {
@@ -358,30 +352,6 @@ iframe {
 
 #compteur {
     font-size: 12px;
-}
-
-.avatar {
-    display: inline-block;
-    width: 40px;
-    height: 40px;
-    line-height: 40px;
-    border-radius: 50%;
-    text-align: center;
-}
-
-.grand {
-    width: 150px;
-    height: 150px;
-    line-height: 150px;
-    font-size: 50px;
-    border: 4px solid #FF9A3C;
-    box-shadow: 5px 5px 15px #A2A2A2;
-}
-
-.initiales {
-    background-color: #FF6FA8;
-    color: #2B1640;
-    font-weight: bold;
 }
 
 .role {

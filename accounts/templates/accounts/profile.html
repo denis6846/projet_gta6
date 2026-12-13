@@ -4,7 +4,7 @@
 
 {% block content %}
 <div id="principal">
-    <div id="gauche">
+    <div>
         <h2>{{ member.username }}</h2>
         <p class="role">{{ member.profile.role }}{% if not member.is_active %} (banni){% endif %}</p>
         <p>{{ member.profile.bio }}</p>
@@ -16,13 +16,6 @@
         </ul>
         {% if member == user %}
         <p><a class="bouton" href="{% url 'accounts:edit_profile' %}">Modifier mon profil</a></p>
-        {% endif %}
-    </div>
-    <div id="droite" class="centre">
-        {% if member.profile.avatar %}
-        <img src="{{ member.profile.avatar.url }}" alt="" class="avatar grand">
-        {% else %}
-        <span class="avatar initiales grand">{{ member.profile.initials }}</span>
         {% endif %}
     </div>
 </div>

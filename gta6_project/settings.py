@@ -70,8 +70,6 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'static')
-MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 # sinon les videos youtube ne marchent pas (erreur 153)
 SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'

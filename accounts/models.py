@@ -10,7 +10,6 @@ class Profile(models.Model):
     PLATFORM_CHOICES = [('ps5', 'PlayStation 5'), ('xbox', 'Xbox Series X|S')]
 
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
-    avatar = models.FileField('photo de profil', upload_to='avatars/', blank=True)
     bio = models.CharField(max_length=300, blank=True)
     favorite_character = models.CharField('personnage préféré', max_length=10, choices=CHARACTER_CHOICES, blank=True)
     platform = models.CharField('plateforme', max_length=10, choices=PLATFORM_CHOICES, blank=True)
@@ -35,6 +34,3 @@ class Profile(models.Model):
         if self.is_moderator():
             return 'Modérateur'
         return 'Membre'
-
-    def initials(self):
-        return self.user.username[:2].upper()

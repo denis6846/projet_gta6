@@ -1,10 +1,5 @@
 {% for message in last_messages %}
 <li class="msg{% if message.author == user %} msg-moi{% endif %}">
-    {% if message.author.profile.avatar %}
-    <img class="avatar" src="{{ message.author.profile.avatar.url }}" alt="">
-    {% else %}
-    <span class="avatar initiales">{{ message.author.profile.initials }}</span>
-    {% endif %}
     <div class="msg-corps">
         <p>
             <a class="msg-auteur" href="{% url 'accounts:profile' message.author.username %}">{{ message.author.username }}</a>

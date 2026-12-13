@@ -16,4 +16,4 @@ class SignUpForm(UserCreationForm):
 class ProfileForm(ModelForm):
     class Meta:
         model = Profile
-        fields = ('avatar', 'bio', 'favorite_character', 'platform')
+        fields = ('bio', 'favorite_character', 'platform')
