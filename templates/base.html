@@ -4,7 +4,9 @@
     <head>
         <meta charset="utf-8" />
         <title>{% block title %}{% endblock %} - Vice City Hub</title>
-        {# « ?v=3 » : numéro de version, pour que le navigateur recharge le fichier après une modification #}
+        {# Icône de l'onglet vide (sinon le navigateur garde l'ancienne icône en mémoire) #}
+        <link rel="icon" href="data:," />
+        {# « ?v=4 » : numéro de version, pour que le navigateur recharge le fichier après une modification #}
         <link rel="stylesheet" href="{% static 'forum/css/style.css' %}?v=4" />
     </head>
     <body>
