@@ -5,8 +5,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = 'django-insecure-gta6-7x!q2@vicecity-ensisa-2026'
 
-# a mettre a False sur le serveur (TD9, partie 4)
-DEBUG = True
+# mode Debug desactive comme sur le site en ligne (TD9, partie 4)
+# en local, lancer le serveur avec : python manage.py runserver --insecure
+DEBUG = False
 
 ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'temel.alwaysdata.net']
 
