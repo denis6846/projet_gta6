@@ -1,2 +1,0 @@
-{% comment %}Photo de profil, ou les 2 premières lettres du pseudo s'il n'y a pas de photo.{% endcomment %}
-{% if profile.avatar %}<img src="{{ profile.avatar.url }}" alt="Photo de {{ profile.user.username }}" class="avatar {{ taille }}" />{% else %}<span class="avatar initiales {{ taille }}">{{ profile.initials }}</span>{% endif %}

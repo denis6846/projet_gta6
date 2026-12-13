@@ -1,10 +1,11 @@
-from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
-from django.shortcuts import get_object_or_404, redirect, render
-
+from django.http import HttpResponseRedirect
+from django.shortcuts import get_object_or_404, render
+from django.urls import reverse
 from .forms import ProfileForm, SignUpForm
+from .models import Profile
 
 
 def signup(request):
@@ -12,9 +13,10 @@ def signup(request):
         form = SignUpForm(request.POST)
         if form.is_valid():
             user = form.save()
-            login(request, user)  # on connecte directement le nouveau membre
-            messages.success(request, 'Bienvenue à Vice City, ' + user.username + ' !')
-            return redirect('accounts:edit_profile')
+            profile = Profile(user=user)
+            profile.save()
+            login(request, user)
+            return HttpResponseRedirect(reverse('accounts:edit_profile'))
     else:
         form = SignUpForm()
     return render(request, 'accounts/signup.html', {'form': form})
@@ -27,13 +29,18 @@ def profile(request, username):
 
 @login_required
 def edit_profile(request):
+    error_message = ''
     if request.method == 'POST':
-        # request.FILES contient la photo envoyée
         form = ProfileForm(request.POST, request.FILES, instance=request.user.profile)
-        if form.is_valid():
+        avatar = request.FILES.get('avatar')
+        # on verifie la photo (format et taille)
+        if avatar and not avatar.name.lower().endswith(('.jpg', '.jpeg', '.png', '.gif')):
+            error_message = 'Formats acceptés : JPG, PNG, GIF.'
+        elif avatar and avatar.size > 2 * 1024 * 1024:
+            error_message = 'Image trop lourde (2 Mo max).'
+        elif form.is_valid():
             form.save()
-            messages.success(request, 'Profil mis à jour.')
-            return redirect('accounts:profile', username=request.user.username)
+            return HttpResponseRedirect(reverse('accounts:profile', args=(request.user.username,)))
     else:
         form = ProfileForm(instance=request.user.profile)
-    return render(request, 'accounts/edit_profile.html', {'form': form})
+    return render(request, 'accounts/edit_profile.html', {'form': form, 'error_message': error_message})

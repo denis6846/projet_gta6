@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "baseLayout.html" %}
 {% load static %}
 
 {% block title %}{{ room.name }}{% endblock %}
@@ -6,69 +6,64 @@
 {% block content %}
 <div id="intro">
     <p>{{ room.category.name }}</p>
-    <h2>{{ room.name }} <span id="lock-badge" {% if not room.is_locked %}class="cache"{% endif %}>(verrouillé)</span></h2>
+    <h2>{{ room.name }} {% if room.is_locked %}(verrouillé){% endif %}</h2>
     <p>{{ room.description }}</p>
     {% if room.created_by %}<p>Salon créé par {{ room.created_by.username }}</p>{% endif %}
 </div>
 
-<div id="contenu">
-    <div id="principal">
-        {# Colonne de gauche : la liste des salons #}
-        <div id="liste-salons">
-            <h3>Salons</h3>
-            <ul>
-                {% for other in rooms %}
-                    <li><a href="{{ other.get_absolute_url }}" {% if other.id == room.id %}class="actif"{% endif %}>{{ other.name }}</a></li>
-                {% endfor %}
-            </ul>
-            {% if user.is_authenticated and user.profile.is_moderator %}
-                <form action="{% url 'forum:toggle_lock' room.slug %}" method="post">
-                    {% csrf_token %}
-                    <button type="submit">{% if room.is_locked %}Déverrouiller{% else %}Verrouiller{% endif %} ce salon</button>
-                </form>
-            {% endif %}
-        </div>
+<div id="principal">
+    <div id="liste-salons">
+        <h3>Salons</h3>
+        <ul>
+            {% for r in rooms %}
+            <li><a href="{% url 'forum:room' r.id %}" {% if r.id == room.id %}class="actif"{% endif %}>{{ r.name }}</a></li>
+            {% endfor %}
+        </ul>
+        {% if user.is_authenticated and user.profile.is_moderator %}
+        <form action="{% url 'forum:toggle_lock' room.id %}" method="post">
+            {% csrf_token %}
+            <button type="submit">{% if room.is_locked %}Déverrouiller{% else %}Verrouiller{% endif %}</button>
+        </form>
+        {% endif %}
+    </div>
 
-        {# Colonne de droite : le chat. Les adresses de l'API sont rangées dans des attributs data- pour chat.js #}
-        <div id="chat"
-             data-messages-url="{% url 'forum:api_messages' room.slug %}"
-             data-post-url="{% url 'forum:api_post' room.slug %}"
-             data-delete-url="{% url 'forum:api_delete' 0 %}"
-             data-report-url="{% url 'forum:api_report' 0 %}"
-             data-logged-in="{% if user.is_authenticated %}oui{% endif %}">
+    <div id="chat">
+        <p id="tri">
+            Trier :
+            <button type="button" id="anciens" class="choisi">Plus anciens d'abord</button>
+            <button type="button" id="recents">Plus récents d'abord</button>
+        </p>
 
-            <p id="tri-messages">
-                Trier les messages :
-                <button type="button" id="tri-anciens" class="choisi">Plus anciens d'abord</button>
-                <button type="button" id="tri-recents">Plus récents d'abord</button>
-            </p>
+        <ul id="messages">
+            <li>Chargement...</li>
+        </ul>
 
-            {# Les messages sont ajoutés ici par chat.js #}
-            <ul id="chat-log">
-                <li>Chargement des messages...</li>
-            </ul>
+        <p id="statut"></p>
 
-            <p id="chat-status"></p>
-
-            {% if can_post %}
-                <form id="chat-form">
-                    {% csrf_token %}
-                    <textarea id="chat-input" rows="2" maxlength="1000" placeholder="Écris un message... (Entrée pour envoyer)"></textarea>
-                    <button type="submit">Envoyer</button>
-                    <p id="compteur">0 / 1000 caractères</p>
-                </form>
-            {% elif not user.is_authenticated %}
-                <p><a href="{% url 'accounts:login' %}">Connecte-toi</a> pour participer à la discussion.</p>
-            {% elif user.profile.is_muted %}
-                <p>Tu es en sourdine : tu peux lire mais pas écrire pour le moment.</p>
-            {% else %}
-                <p>Ce salon est verrouillé par la modération.</p>
-            {% endif %}
-        </div>
+        {% if can_post %}
+        <form id="chat-form">
+            <textarea id="texte" rows="2" maxlength="1000" placeholder="Écris un message..."></textarea>
+            <button type="submit">Envoyer</button>
+            <p id="compteur">0 / 1000</p>
+        </form>
+        {% elif not user.is_authenticated %}
+        <p><a href="{% url 'accounts:login' %}">Connecte-toi</a> pour écrire.</p>
+        {% elif user.profile.is_muted %}
+        <p>Tu es en sourdine, tu peux lire mais pas écrire.</p>
+        {% else %}
+        <p>Ce salon est verrouillé.</p>
+        {% endif %}
     </div>
 </div>
 {% endblock %}
 
-{% block scripts %}
-<script src="{% static 'forum/js/chat.js' %}?v=4"></script>
+{% block js %}
+<script>
+    var messages_url = "{% url 'forum:room_messages' room.id %}";
+    var send_url = "{% url 'forum:send_message' room.id %}";
+    var delete_url = "{% url 'forum:delete_message' 0 %}";
+    var report_url = "{% url 'forum:report_message' 0 %}";
+    var csrf = "{{ csrf_token }}";
+</script>
+<script src="{% static 'forum/js/chat.js' %}"></script>
 {% endblock %}

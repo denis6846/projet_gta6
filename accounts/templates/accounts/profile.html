@@ -1,27 +1,29 @@
-{% extends "base.html" %}
+{% extends "baseLayout.html" %}
 
 {% block title %}{{ member.username }}{% endblock %}
 
 {% block content %}
-<div id="contenu">
-    <div id="principal">
-        <div id="gauche">
-            <h2>{{ member.username }}</h2>
-            <p class="role">{{ member.profile.role }}{% if not member.is_active %} (banni){% endif %}</p>
-            <p>{{ member.profile.bio }}</p>
-            <ul>
-                <li>Personnage préféré : {{ member.profile.get_favorite_character_display|default:"-" }}</li>
-                <li>Plateforme : {{ member.profile.get_platform_display|default:"-" }}</li>
-                <li>Messages : {{ member.messages.count }}</li>
-                <li>Membre depuis le {{ member.date_joined|date:"d/m/Y" }}</li>
-            </ul>
-            {% if member == user %}
-                <p><a class="bouton" href="{% url 'accounts:edit_profile' %}">Modifier mon profil</a></p>
-            {% endif %}
-        </div>
-        <div id="droite" class="centre">
-            {% include "forum/_avatar.html" with profile=member.profile taille="grand" %}
-        </div>
+<div id="principal">
+    <div id="gauche">
+        <h2>{{ member.username }}</h2>
+        <p class="role">{{ member.profile.role }}{% if not member.is_active %} (banni){% endif %}</p>
+        <p>{{ member.profile.bio }}</p>
+        <ul>
+            <li>Personnage préféré : {{ member.profile.get_favorite_character_display|default:"-" }}</li>
+            <li>Plateforme : {{ member.profile.get_platform_display|default:"-" }}</li>
+            <li>Messages : {{ member.messages.count }}</li>
+            <li>Inscrit le {{ member.date_joined|date:"d/m/Y" }}</li>
+        </ul>
+        {% if member == user %}
+        <p><a class="bouton" href="{% url 'accounts:edit_profile' %}">Modifier mon profil</a></p>
+        {% endif %}
+    </div>
+    <div id="droite" class="centre">
+        {% if member.profile.avatar %}
+        <img src="{{ member.profile.avatar.url }}" alt="" class="avatar grand">
+        {% else %}
+        <span class="avatar initiales grand">{{ member.profile.initials }}</span>
+        {% endif %}
     </div>
 </div>
 {% endblock %}

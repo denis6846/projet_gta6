@@ -1,29 +1,26 @@
-{% extends "base.html" %}
+{% extends "baseLayout.html" %}
 
 {% block title %}Trailers{% endblock %}
 
 {% block content %}
 <div id="intro">
-    <p>Les vidéos officielles de GTA 6, publiées par Rockstar Games sur YouTube.</p>
+    <p>Les vidéos officielles de GTA 6 publiées par Rockstar Games.</p>
     {% if trailers_room %}
-        <p>Pour en parler, va dans le salon <a href="{{ trailers_room.get_absolute_url }}">{{ trailers_room.name }}</a>.</p>
+    <p>Pour en parler : salon <a href="{% url 'forum:room' trailers_room.id %}">{{ trailers_room.name }}</a>.</p>
     {% endif %}
 </div>
 
-<div id="contenu">
-    <div id="principal">
-        <h2>Les trailers de GTA 6</h2>
-        {% for trailer in trailers %}
-            <div class="trailer">
-                <h3>{{ trailer.title }}</h3>
-                {# Lecteur YouTube intégré avec une balise iframe, comme au TP1 de Techno Web #}
-                <iframe width="450" height="253" src="{{ trailer.embed_url }}" title="{{ trailer.title }}" allowfullscreen></iframe>
-                <p>{{ trailer.description }}</p>
-                <p><a href="{{ trailer.watch_url }}" target="_blank">Voir sur YouTube</a></p>
-            </div>
-        {% empty %}
-            <p>Aucun trailer. Lance « python manage.py peupler ».</p>
-        {% endfor %}
+<div id="principal">
+    <h2>Les trailers</h2>
+    {% for trailer in trailers %}
+    <div class="trailer">
+        <h3>{{ trailer.title }}</h3>
+        <iframe width="450" height="253" src="{{ trailer.embed_url }}" title="{{ trailer.title }}" allowfullscreen></iframe>
+        <p>{{ trailer.description }}</p>
+        <p><a href="{{ trailer.watch_url }}" target="_blank">Voir sur YouTube</a></p>
     </div>
+    {% empty %}
+    <p>Pas de trailer.</p>
+    {% endfor %}
 </div>
 {% endblock %}

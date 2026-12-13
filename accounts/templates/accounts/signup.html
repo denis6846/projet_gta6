@@ -1,17 +1,15 @@
-{% extends "base.html" %}
+{% extends "baseLayout.html" %}
 
 {% block title %}Inscription{% endblock %}
 
 {% block content %}
-<div id="contenu">
-    <div id="principal">
-        <h2>Inscription</h2>
-        <form method="post">
-            {% csrf_token %}
-            {% include "_form_fields.html" %}
-            <p><button type="submit">Créer mon compte</button></p>
-        </form>
-        <p>Déjà inscrit ? <a href="{% url 'accounts:login' %}">Connecte-toi</a></p>
-    </div>
+<div id="principal">
+    <h2>Inscription</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <p><button type="submit">Créer mon compte</button></p>
+    </form>
+    <p>Déjà inscrit ? <a href="{% url 'accounts:login' %}">Connexion</a></p>
 </div>
 {% endblock %}

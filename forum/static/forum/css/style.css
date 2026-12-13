@@ -1,7 +1,3 @@
-/* Vice City Hub - feuille de style
-   Couleurs inspirées de GTA 6 : violet, rose et orange (coucher de soleil à Vice City).
-   Par défaut : mode jour (clair). Les règles « .nuit » à la fin donnent le mode nuit (sombre). */
-
 * {
     margin: 0;
     padding: 0;
@@ -21,11 +17,9 @@ a:hover {
     color: #FF9A3C;
 }
 
-/* ---------- En-tête et menu */
 header {
     width: 100%;
     text-align: center;
-    /* Dégradé de couleurs de gauche à droite (to right) */
     background: linear-gradient(to right, #1A0B2E, #3B1257, #6B1E57);
 }
 
@@ -43,7 +37,6 @@ h1 a:hover {
     color: #FF6FA8;
 }
 
-/* Le mot « Hub » du titre en orange */
 .hub {
     color: #FF9A3C;
 }
@@ -70,7 +63,6 @@ header nav a {
     text-decoration: none;
 }
 
-/* Boutons qui ressemblent aux liens du menu (Déconnexion, Mode nuit) */
 .bouton-lien {
     background: none;
     border: none;
@@ -80,27 +72,22 @@ header nav a {
     cursor: pointer;
 }
 
-/* Pas de fond coloré au survol pour ces boutons, juste le texte en orange */
 .bouton-lien:hover {
     background: none;
     color: #FF9A3C;
 }
 
-/* ---------- Structure de la page (comme le CV de Techno Web) */
 section {
     width: 100%;
     margin-bottom: 30px;
 }
 
-/* Bandeau en haut de chaque page */
 #intro {
-    width: 940px;            /* 940 + 2 x 30 de padding = 1000px */
-    margin: 20px auto;
+    width: 940px;                margin: 20px auto;
     padding: 30px;
     border-radius: 20px;
     color: #2B1640;
     font-weight: bold;
-    /* Dégradé en diagonale : rose, orange, jaune (le coucher de soleil de Vice City) */
     background: linear-gradient(120deg, #FF3D8B, #FF9A3C, #FFD25E);
     box-shadow: 0 5px 15px #CCCCCC;
 }
@@ -109,14 +96,10 @@ section {
     color: #2B1640;
 }
 
-#contenu {
-    width: 100%;
-    padding: 20px 0;
-}
-
 #principal {
     width: 1000px;
     margin: auto;
+    padding: 20px 0;
 }
 
 #principal h2 {
@@ -133,7 +116,6 @@ section {
     padding: 5px 0;
 }
 
-/* Deux colonnes côte à côte */
 #gauche,
 #droite {
     display: inline-block;
@@ -156,7 +138,6 @@ section {
     padding: 3px 0;
 }
 
-/* Texte centré (comme la classe .centre du TP2 de Techno Web) */
 .centre {
     text-align: center;
 }
@@ -170,7 +151,6 @@ section {
     font-style: italic;
 }
 
-/* ---------- Les « cartes » : blocs blancs aux coins arrondis, avec une ombre */
 .categorie,
 #droite,
 .trailer {
@@ -185,8 +165,7 @@ section {
 }
 
 #droite {
-    width: 290px;            /* 290 + 2 x 20 de padding = 330px */
-    padding: 20px;
+    width: 290px;                padding: 20px;
 }
 
 .trailer {
@@ -197,7 +176,6 @@ section {
     padding: 15px;
 }
 
-/* Chaque salon de la liste s'éclaire quand la souris passe dessus */
 #gauche .categorie li {
     border-radius: 5px;
     padding: 5px;
@@ -208,7 +186,6 @@ section {
     background-color: #FFE0B2;
 }
 
-/* Bouton orange (Créer un salon, Modifier mon profil...) */
 .bouton {
     display: inline-block;
     background-color: #FF9A3C;
@@ -220,20 +197,10 @@ section {
     transition: transform 0.3s;
 }
 
-/* Au survol, le bouton grossit un peu (transform, comme le rotate du TP de Techno Web) */
 .bouton:hover {
     background-color: #FF6FA8;
     color: #2B1640;
     transform: scale(1.1);
-}
-
-/* Messages de Django et erreurs de formulaire */
-.message {
-    width: 980px;
-    margin: 10px auto;
-    padding: 10px;
-    background-color: #FFE0B2;
-    border-radius: 10px;
 }
 
 .erreur {
@@ -241,7 +208,6 @@ section {
     font-weight: bold;
 }
 
-/* ---------- Formulaires */
 form label {
     display: inline-block;
     width: 180px;
@@ -270,14 +236,12 @@ button:hover {
     background-color: #FF6FA8;
 }
 
-/* ---------- Trailers */
 iframe {
     border: none;
     border-radius: 10px;
     box-shadow: 5px 5px 15px #A2A2A2;
 }
 
-/* ---------- Salon de discussion */
 #liste-salons,
 #chat {
     display: inline-block;
@@ -298,7 +262,6 @@ iframe {
     text-decoration: none;
 }
 
-/* Le salon où on se trouve */
 #liste-salons .actif {
     color: #FF9A3C;
     font-weight: bold;
@@ -308,8 +271,7 @@ iframe {
     width: 760px;
 }
 
-/* La liste des messages : hauteur fixe, et une barre de défilement si elle dépasse */
-#chat-log {
+#messages {
     list-style: none;
     height: 400px;
     overflow-y: auto;
@@ -319,7 +281,6 @@ iframe {
     box-shadow: 0 5px 15px #CCCCCC;
 }
 
-/* Chaque message dans une « bulle » */
 .msg {
     padding: 8px;
     margin-bottom: 8px;
@@ -327,7 +288,6 @@ iframe {
     border-radius: 10px;
 }
 
-/* Mes propres messages ont un trait orange à gauche */
 .msg-moi {
     border-left: 3px solid #FF9A3C;
 }
@@ -357,8 +317,7 @@ iframe {
 }
 
 .msg-texte {
-    white-space: pre-wrap;   /* garde les retours à la ligne */
-}
+    white-space: pre-wrap;   }
 
 .msg button {
     font-size: 12px;
@@ -367,17 +326,16 @@ iframe {
     background-color: #E0E0E0;
 }
 
-#chat-status {
+#statut {
     color: #E65100;
 }
 
-#chat-input {
+#texte {
     width: 640px;
     vertical-align: middle;
 }
 
-/* Barre de recherche et de tri des salons (accueil) */
-#outils-salons {
+#outils {
     background-color: #FFFFFF;
     border-radius: 15px;
     padding: 10px 20px;
@@ -385,22 +343,16 @@ iframe {
     box-shadow: 0 5px 15px #CCCCCC;
 }
 
-#outils-salons label {
-    width: auto;
-    margin-right: 10px;
-}
-
 #recherche {
     width: 300px;
 }
 
-/* Bouton de tri actuellement choisi */
 .choisi {
     background-color: #2B1640;
     color: #FFFFFF;
 }
 
-#tri-messages {
+#tri {
     margin-bottom: 10px;
 }
 
@@ -408,12 +360,6 @@ iframe {
     font-size: 12px;
 }
 
-/* Classe pour cacher un élément (utilisée par le JavaScript) */
-.cache {
-    display: none;
-}
-
-/* ---------- Avatars : photo ronde ou initiales dans un rond */
 .avatar {
     display: inline-block;
     width: 40px;
@@ -443,7 +389,6 @@ iframe {
     font-weight: bold;
 }
 
-/* ---------- Tableaux (page modération) */
 table {
     border-collapse: collapse;
     margin-bottom: 20px;
@@ -471,7 +416,6 @@ td form {
     padding: 10px 0;
 }
 
-/* ---------- Pied de page */
 footer {
     width: 100%;
     height: 50px;
@@ -480,13 +424,6 @@ footer {
     background: linear-gradient(to right, #1A0B2E, #3B1257, #6B1E57);
     color: #FFFFFF;
 }
-
-
-/* ==========================================================================
-   MODE NUIT
-   main.js ajoute la classe « nuit » au <body>. Toutes les règles qui commencent
-   par « .nuit » ne s'appliquent alors que dans ce mode, et remplacent les couleurs claires.
-   ========================================================================== */
 
 .nuit {
     background-color: #120B1F;
@@ -497,7 +434,6 @@ footer {
     color: #FF9EC4;
 }
 
-/* Les liens du menu restent blancs, et le titre rose */
 .nuit header nav a {
     color: #FFFFFF;
 }
@@ -520,11 +456,10 @@ footer {
     color: #FF9A3C;
 }
 
-/* Les cartes, la liste des messages et les bulles deviennent violet foncé */
 .nuit .categorie,
 .nuit #droite,
 .nuit .trailer,
-.nuit #chat-log,
+.nuit #messages,
 .nuit table {
     background-color: #2B1640;
     box-shadow: 0 5px 15px #000000;
@@ -547,11 +482,7 @@ footer {
     color: #1FD1C1;
 }
 
-.nuit .message {
-    background-color: #3B1D5A;
-}
-
-.nuit #outils-salons {
+.nuit #outils {
     background-color: #2B1640;
     box-shadow: 0 5px 15px #000000;
 }
@@ -562,4 +493,15 @@ footer {
 
 .nuit .bouton {
     color: #2B1640;
+}
+
+.errorlist {
+    color: #E53935;
+    list-style: none;
+}
+
+.helptext {
+    display: block;
+    font-size: 12px;
+    color: #808080;
 }

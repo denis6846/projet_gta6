@@ -1,82 +1,64 @@
-{% extends "base.html" %}
+{% extends "baseLayout.html" %}
 {% load static %}
 
 {% block title %}Accueil{% endblock %}
 
 {% block content %}
 <div id="intro">
-    <p>Bienvenue sur Vice City Hub, le forum pour parler de Grand Theft Auto VI.</p>
+    <p>Bienvenue sur Vice City Hub, le forum pour parler de GTA VI.</p>
     <p>Trailers, théories sur la map, Lucia et Jason, braquages : choisis un salon et discute en direct avec les autres fans.</p>
 </div>
 
-<div id="contenu">
-    <div id="principal">
-        <div id="gauche">
-            {% if latest_trailer %}
-                <h2>Dernier trailer : {{ latest_trailer.title }}</h2>
-                <iframe width="600" height="338" src="{{ latest_trailer.embed_url }}" title="{{ latest_trailer.title }}" allowfullscreen></iframe>
-                <p class="lien-droite"><a href="{% url 'forum:trailers' %}">Voir tous les trailers</a></p>
-            {% endif %}
+<div id="principal">
+    <div id="gauche">
+        {% if latest_trailer %}
+        <h2>Dernier trailer : {{ latest_trailer.title }}</h2>
+        <iframe width="600" height="338" src="{{ latest_trailer.embed_url }}" title="{{ latest_trailer.title }}" allowfullscreen></iframe>
+        <p class="lien-droite"><a href="{% url 'forum:trailers' %}">Voir tous les trailers</a></p>
+        {% endif %}
 
-            <h2>Salons de discussion</h2>
-
-            {# Recherche et tri des salons : géré par salons.js, sans recharger la page #}
-            <div id="outils-salons">
-                <p>
-                    <label for="recherche">Rechercher un salon :</label>
-                    <input type="text" id="recherche" placeholder="ex : vice" />
-                </p>
-                <p>
-                    Trier :
-                    <button type="button" id="tri-nom-az">Nom A-Z</button>
-                    <button type="button" id="tri-nom-za">Nom Z-A</button>
-                    <button type="button" id="tri-plus">Plus de messages</button>
-                    <button type="button" id="tri-moins">Moins de messages</button>
-                </p>
-                <p id="aucun-resultat" class="cache">Aucun salon ne correspond à ta recherche.</p>
-            </div>
-            {% for category in categories %}
-                <div class="categorie">
-                    <h3>{{ category.name }}</h3>
-                    <p class="description">{{ category.description }}</p>
-                    <ul>
-                        {% for room in category.rooms.all %}
-                            {# data-nom et data-messages : lus par salons.js pour trier et filtrer #}
-                            <li class="salon" data-nom="{{ room.name|lower }}" data-messages="{{ room.messages.count }}">
-                                <a href="{{ room.get_absolute_url }}">{{ room.name }}</a>
-                                {% if room.is_locked %}(verrouillé){% endif %}
-                                - {{ room.description }} ({{ room.messages.count }} messages)
-                            </li>
-                        {% endfor %}
-                    </ul>
-                </div>
-            {% empty %}
-                <p>Aucun salon. Lance « python manage.py peupler ».</p>
-            {% endfor %}
+        <h2>Salons de discussion</h2>
+        <div id="outils">
+            <p>Rechercher : <input type="text" id="recherche" placeholder="ex : vice"></p>
+            <p>
+                Trier :
+                <button type="button" id="nom-up" class="choisi">Nom A-Z</button>
+                <button type="button" id="nom-down">Nom Z-A</button>
+                <button type="button" id="msg-down">Plus de messages</button>
+                <button type="button" id="msg-up">Moins de messages</button>
+            </p>
         </div>
 
-        <div id="droite">
-            <h3>C'est quoi GTA VI ?</h3>
-            <p>Grand Theft Auto VI est le nouveau jeu en monde ouvert de Rockstar Games, sur PS5 et Xbox Series X|S.</p>
-            <p>L'histoire se passe dans l'État de Leonida, une version de la Floride façon GTA, avec Vice City (inspirée de Miami), ses plages, ses néons et ses marais.</p>
-            <p>Pour la première fois, on suit un duo de héros : Lucia et Jason, deux complices qui enchaînent les coups à la manière de Bonnie et Clyde.</p>
-
-            <h3>Le forum</h3>
-            <ul>
-                <li>{{ nb_members }} membres</li>
-                <li>{{ nb_messages }} messages</li>
-            </ul>
-
-            {% if user.is_authenticated %}
-                <p><a class="bouton" href="{% url 'forum:create_room' %}">Créer un salon</a></p>
-            {% else %}
-                <p><a class="bouton" href="{% url 'accounts:signup' %}">Rejoindre le forum</a></p>
-            {% endif %}
+        <div id="salons">
+            {% include "forum/room_list.html" %}
         </div>
+    </div>
+
+    <div id="droite">
+        <h3>C'est quoi GTA VI ?</h3>
+        <p>Le nouveau GTA de Rockstar Games, sur PS5 et Xbox Series X|S.</p>
+        <p>Le jeu se passe dans l'État de Leonida (la Floride version GTA), avec Vice City, ses plages et ses marais.</p>
+        <p>On joue un duo : Lucia et Jason, un peu comme Bonnie et Clyde.</p>
+
+        <h3>Le forum</h3>
+        <ul>
+            <li>{{ nb_members }} membres</li>
+            <li>{{ nb_messages }} messages</li>
+        </ul>
+
+        {% if user.is_authenticated %}
+        <p><a class="bouton" href="{% url 'forum:create_room' %}">Créer un salon</a></p>
+        {% else %}
+        <p><a class="bouton" href="{% url 'accounts:signup' %}">Rejoindre le forum</a></p>
+        {% endif %}
     </div>
 </div>
 {% endblock %}
 
-{% block scripts %}
-<script src="{% static 'forum/js/salons.js' %}?v=4"></script>
+{% block js %}
+<script>
+    var list_url = "{% url 'forum:room_list' %}";
+    var csrf = "{{ csrf_token }}";
+</script>
+<script src="{% static 'forum/js/salons.js' %}"></script>
 {% endblock %}

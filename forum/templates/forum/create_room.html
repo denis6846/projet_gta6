@@ -1,16 +1,14 @@
-{% extends "base.html" %}
+{% extends "baseLayout.html" %}
 
 {% block title %}Créer un salon{% endblock %}
 
 {% block content %}
-<div id="contenu">
-    <div id="principal">
-        <h2>Créer un salon</h2>
-        <form method="post">
-            {% csrf_token %}
-            {% include "_form_fields.html" %}
-            <p><button type="submit">Créer le salon</button></p>
-        </form>
-    </div>
+<div id="principal">
+    <h2>Créer un salon</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <p><button type="submit">Créer</button></p>
+    </form>
 </div>
 {% endblock %}

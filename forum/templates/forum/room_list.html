@@ -1,0 +1,17 @@
+{% for item in categories %}
+<div class="categorie">
+    <h3>{{ item.category.name }}</h3>
+    <p class="description">{{ item.category.description }}</p>
+    <ul>
+        {% for room in item.rooms %}
+        <li>
+            <a href="{% url 'forum:room' room.id %}">{{ room.name }}</a>
+            {% if room.is_locked %}(verrouillé){% endif %}
+            - {{ room.description }} ({{ room.messages.count }} messages)
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% empty %}
+<p>Aucun salon trouvé.</p>
+{% endfor %}

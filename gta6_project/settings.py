@@ -1,4 +1,4 @@
-"""Configuration du projet « Vice City Hub », le forum GTA 6."""
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -16,7 +16,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'accounts',  # nos deux applications
+    'accounts',
     'forum',
 ]
 
@@ -35,7 +35,7 @@ ROOT_URLCONF = 'gta6_project.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],
+        'DIRS': [os.path.join(BASE_DIR, 'templates')],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -63,20 +63,17 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
-# --- Site en français, heure de Paris ---
 LANGUAGE_CODE = 'fr'
 TIME_ZONE = 'Europe/Paris'
-USE_I18N = True   # messages de Django (formulaires, admin) en français
+USE_I18N = True
 USE_TZ = True
 
-# --- Fichiers statiques (CSS / JS) et médias (photos de profil) ---
 STATIC_URL = 'static/'
-STATIC_ROOT = BASE_DIR / 'static'
+STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
-# YouTube refuse d'afficher ses vidéos (erreur 153) si le navigateur ne lui dit pas
-# depuis quel site on regarde. Par défaut Django cache cette info : on l'autorise ici.
+# sinon les videos youtube ne marchent pas (erreur 153)
 SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
 
 LOGIN_URL = 'accounts:login'
