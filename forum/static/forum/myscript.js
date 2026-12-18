@@ -1,4 +1,4 @@
-// ===== Mode jour / nuit (toutes les pages)
+// Mode jour / nuit (toutes les pages)
 
 // mode jour / nuit, garde en memoire avec localStorage
 function apply_theme()
@@ -26,7 +26,7 @@ $("#theme").click(function (){
 apply_theme();
 
 
-// ===== Recherche et tri des salons (page d'accueil)
+//Recherche et tri des salons (page d'accueil)
 
 var room_sort = "nom", room_order = "asc";
 
@@ -52,7 +52,7 @@ $("#msg-up").click(function (){room_sort = "messages"; room_order = "asc"; selec
 $("#msg-down").click(function (){room_sort = "messages"; room_order = "desc"; select_button(this); load_rooms()});
 
 
-// ===== Chat (page d'un salon)
+// Chat (page d'un salon)
 
 var message_order = "old";
 var last_html = "";
